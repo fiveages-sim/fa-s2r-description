@@ -1,0 +1,42 @@
+# variant:=v0 — fixed lift column (no lift_joint actuation)
+ocs2_wbc_controller:
+  ros__parameters:
+    info_file_name: fixed_base_v0
+    # [body_joint1~2 | left x7 | right x7 | head x2]
+    joints:
+      - body_joint1
+      - body_joint2
+      - left_joint1
+      - left_joint2
+      - left_joint3
+      - left_joint4
+      - left_joint5
+      - left_joint6
+      - left_joint7
+      - right_joint1
+      - right_joint2
+      - right_joint3
+      - right_joint4
+      - right_joint5
+      - right_joint6
+      - right_joint7
+      - head_joint1
+      - head_joint2
+    waist_lifting_enabled: false
+    home_1: [ 0.0, 0.0,
+              0.16, 1.32, -1.43, 1.1, -0.29, 0.49, -0.02,
+              -0.16, 1.32, 1.43, 1.1, 0.29, 0.49, 0.02,
+              0.0, 0.0 ]
+    home_2: [ 0.0, 0.0,
+              0.0, 1.57, -1.57, 2.5, 0.0, 0.0, 0.0,
+              0.0, 1.57, 1.57, 2.5, 0.0, 0.0, 0.0,
+              0.0, 0.0 ]
+
+body_joint_controller:
+  ros__parameters:
+    joints:
+      - body_joint1
+      - body_joint2
+    waist_lifting_enabled: false
+    home_1: [0.0, 0.0]
+    home_2: [0.0, 0.0]

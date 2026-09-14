@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fiveages_s2r_description</name>
+  <version>0.1.0</version>
+  <description>S2 stand, shared torso/head, and dual AR5 CCS V2 robot model.</description>
+  <maintainer email="TODO@email.com">TODO</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_common_launch</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>arms_rviz_control_plugin</exec_depend>
+  <exec_depend>hardware_interface</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>ocs2_arm_controller</exec_depend>
+  <exec_depend>ocs2_wbc_controller</exec_depend>
+  <exec_depend>basic_joint_controller</exec_depend>
+  <exec_depend>adaptive_gripper_controller</exec_depend>
+  <exec_depend>rokae_ros2_control</exec_depend>
+  <exec_depend>juxie_ros2_control</exec_depend>
+  <exec_depend>modbus_ros2_control</exec_depend>
+  <exec_depend>can_ros2_control</exec_depend>
+  <exec_depend>topic_based_ros2_control</exec_depend>
+  <exec_depend>fiveages_w2_common_description</exec_depend>
+  <exec_depend>sensor_models</exec_depend>
+  <exec_depend>ar5_ccs_description</exec_depend>
+  <exec_depend>jodell_description</exec_depend>
+  <exec_depend>changingtek_description</exec_depend>
+  <exec_depend>linkerhand_description</exec_depend>
+  <exec_depend>freedom_description</exec_depend>
+  <exec_depend>inspire_description</exec_depend>
+  <exec_depend>xhand1_description</exec_depend>
+  <exec_depend>theohand_description</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
