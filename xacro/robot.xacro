@@ -7,8 +7,8 @@
     <!-- Provisional S2 torso connection; calibrate against the S2R assembly. -->
     <xacro:arg name="torso_mount_xyz" default="-0.00076989 0 0.087931"/>
     <xacro:arg name="torso_mount_rpy" default="0 0 0"/>
-    <xacro:arg name="left_arm_mount_xyz" default="0 0.068 0"/>
-    <xacro:arg name="right_arm_mount_xyz" default="0 -0.068 0"/>
+    <xacro:arg name="left_arm_mount_xyz" default="0 0.062 0"/>
+    <xacro:arg name="right_arm_mount_xyz" default="0 -0.062 0"/>
     <xacro:arg name="left_arm_mount_rpy" default="-1.5707963267948966 1.5707963267948966 0"/>
     <xacro:arg name="right_arm_mount_rpy" default="1.5707963267948966 1.5707963267948966 0"/>
 
@@ -57,7 +57,7 @@
     <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/head.xacro"/>
     <xacro:head variant="${head_variant}" collider="$(arg collider)"/>
 
-    <!-- WCE3 dual-arm poses relative to the S2 arm_base frame. -->
+    <!-- W2R dual-arm poses relative to the S2 arm_base frame. -->
     <joint name="left_arm_base_joint" type="fixed">
         <parent link="arm_base"/>
         <child link="left_base_link"/>

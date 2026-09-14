@@ -3,19 +3,19 @@
 ROS 2 包：`fiveages_s2r_description`（目录名 `s2r_description`）。
 
 复用 S2 的公共立柱、躯干和头部，机械臂使用 `ar5_ccs_description` 的
-`AR5_CCS_V2`，双臂相对 `arm_base` 的安装位姿采用 WCE3 配置。
+`AR5_CCS_V2`，双臂相对 `arm_base` 的安装位姿采用 W2R 配置。
 模型引用现有组件和网格，不复制资源。
 
 ## 构型与安装
 
 - `variant:=v0`（默认）：`lift_joint` 固定。
 - `variant:=`：`lift_joint` 为移动关节，沿用 S2 升降范围。
-- 左/右臂相对 `arm_base`：XYZ 为 `0 ±0.068 0`，RPY 为 `∓π/2 π/2 0`。
+- 左/右臂相对 `arm_base`：XYZ 为 `0 ±0.062 0`，RPY 为 `∓π/2 π/2 0`。
 - 立柱与躯干连接暂用 S2 位姿，可通过 `torso_mount_xyz`、`torso_mount_rpy` 调整。
 - 双臂安装可通过 `left_arm_mount_xyz/rpy`、`right_arm_mount_xyz/rpy` 调整。
 
 安装尺寸、外观及碰撞模型仍需按 S2R 实际装配校准，当前不是经过机械确认的模型。
-保留 S2 的躯干与头部；复用 WCE3 的是双臂相对安装位姿。
+保留 S2 的躯干与头部；复用 W2R 的是双臂相对安装位姿。
 
 ## 构建与生成 URDF
 
