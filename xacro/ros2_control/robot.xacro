@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<robot name="fiveages_s2r" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+	<xacro:arg name="ros2_control_hardware_type" default="mock_components"/>
+	<xacro:arg name="variant" default="v0"/>
+	<xacro:property name="lift_movable" value="${'$(arg variant)' != 'v0'}"/>
+	<xacro:arg name="arm_ctrl_mode" default="position"/>
+	<xacro:arg name="left_arm_ip" default="192.168.1.160"/>
+	<xacro:arg name="left_local_ip" default="192.168.1.233"/>
+	<xacro:arg name="right_arm_ip" default="192.168.0.160"/>
+	<xacro:arg name="right_local_ip" default="192.168.0.233"/>
+	<xacro:arg name="left_arm_cpu_affinity" default="2"/>
+	<xacro:arg name="right_arm_cpu_affinity" default="3"/>
+	<xacro:arg name="left_load_mass" default=""/>
+	<xacro:arg name="left_load_cog" default=""/>
+	<xacro:arg name="left_load_inertia" default=""/>
+	<xacro:arg name="right_load_mass" default=""/>
+	<xacro:arg name="right_load_cog" default=""/>
+	<xacro:arg name="right_load_inertia" default=""/>
+	<xacro:arg name="rokae_command_filter_mode" default="double_s"/>
+	<xacro:arg name="rokae_command_filter_max_velocity" default="6.0"/>
+	<xacro:arg name="rokae_command_filter_max_acceleration" default="30.0"/>
+	<xacro:arg name="rokae_command_filter_max_jerk" default="300.0"/>
+	<xacro:arg name="body_can_interface" default="can0"/>
+	<xacro:arg name="usb_left_port" default="/dev/ttyUSB0"/>
+	<xacro:arg name="usb_right_port" default="/dev/ttyUSB2"/>
+	<xacro:arg name="usb_baudrate" default="115200"/>
+	<xacro:arg name="left_ee_rw_rate" default=""/>
+	<xacro:arg name="right_ee_rw_rate" default=""/>
+	<xacro:arg name="left_ee_can_interface" default="can0"/>
+	<xacro:arg name="right_ee_can_interface" default="can1"/>
+	<xacro:arg name="left_ee_rs485_channel" default="1"/>
+	<xacro:arg name="right_ee_rs485_channel" default="1"/>
+	<xacro:arg name="left_ee_modbus_slave_id" default="1"/>
+	<xacro:arg name="right_ee_modbus_slave_id" default="1"/>
+	<xacro:arg name="left_read_tactile" default="false"/>
+	<xacro:arg name="right_read_tactile" default="false"/>
+	<xacro:arg name="left_ee_drive_type" default="none"/>
+	<xacro:arg name="right_ee_drive_type" default="none"/>
+	<xacro:arg name="arm_hardware_driver" default="rokae"/>
+	<xacro:property name="arm_driver" value="$(arg arm_hardware_driver)"/>
+	<xacro:property name="is_real_hardware" value="${'$(arg ros2_control_hardware_type)' == 'real'}"/>
+	<xacro:property name="left_drive_type" value="$(arg left_ee_drive_type)"/>
+	<xacro:property name="right_drive_type" value="$(arg right_ee_drive_type)"/>
+	<xacro:property name="validated_hardware_type" value="${1 if '$(arg ros2_control_hardware_type)' in ('mock_components', 'gz', 'isaac', 'real') else 0}"/>
+	<xacro:property name="validated_arm_driver" value="${1 if arm_driver == 'rokae' else 0}"/>
+	<xacro:property name="validated_left_drive" value="${1 if left_drive_type in ('none', 'rokae_rs485') or (left_drive_type in ('usb', 'usb_rs485') and (left_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7', 'freedom_v1', 'freedom_v2', 'inspire_e2', 'inspire_f2', 'xhand1', 'theohand_std16a') or left_gripper_type in ('rg75', 'ag2f90_d'))) or (left_drive_type == 'usb_can' and left_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7', 'freedom_v1', 'inspire_e2', 'inspire_f2')) else 0}"/>
+	<xacro:property name="validated_right_drive" value="${1 if right_drive_type in ('none', 'rokae_rs485') or (right_drive_type in ('usb', 'usb_rs485') and (right_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7', 'freedom_v1', 'freedom_v2', 'inspire_e2', 'inspire_f2', 'xhand1', 'theohand_std16a') or right_gripper_type in ('rg75', 'ag2f90_d'))) or (right_drive_type == 'usb_can' and right_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7', 'freedom_v1', 'inspire_e2', 'inspire_f2')) else 0}"/>
+	<xacro:property name="rokae_ctrl_mode" value="${'JOINT_IMPEDANCE' if '$(arg arm_ctrl_mode)' == 'joint_impedance' else 'POSITION'}"/>
+	<xacro:property name="left_rokae_hand_type" value="${left_hand_type if left_drive_type == 'rokae_rs485' else ''}"/>
+	<xacro:property name="right_rokae_hand_type" value="${right_hand_type if right_drive_type == 'rokae_rs485' else ''}"/>
+	<xacro:property name="left_rokae_gripper_type" value="${left_gripper_type if left_drive_type == 'rokae_rs485' else ''}"/>
+	<xacro:property name="right_rokae_gripper_type" value="${right_gripper_type if right_drive_type == 'rokae_rs485' else ''}"/>
+
+	<xacro:include filename="$(find fiveages_s2r_description)/xacro/robot.xacro"/>
+	<xacro:include filename="$(find fiveages_w2_common_description)/xacro/ros2_control/body.xacro"/>
+	<xacro:include filename="$(find robot_common_launch)/xacro/ros2_control/simulation_hardware.xacro"/>
+	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/end_effector_interfaces.xacro"/>
+	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/rokae_hardware.xacro"/>
+	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/external_ee_systems.xacro"/>
+	<!-- Force evaluation so unsupported hardware/drive combinations fail during xacro expansion. -->
+	<xacro:property name="configuration_validated" value="${validated_hardware_type + validated_arm_driver + validated_left_drive + validated_right_drive}"/>
+	<xacro:property name="validation_guard" value="${(1,)[0 if configuration_validated == 4 else 1]}"/>
+	<xacro:if value="${validation_guard > 0}"/>
+
+	<xacro:if value="${is_real_hardware}">
+		<ros2_control name="ar5_left_system" type="system">
+			<hardware>
+				<xacro:rokae_side_hardware_block
+						side="left"
+						arm_ip="$(arg left_arm_ip)"
+						local_ip="$(arg left_local_ip)"
+						cpu_affinity="$(arg left_arm_cpu_affinity)"
+						ctrl_mode="${rokae_ctrl_mode}"
+						command_filter_mode="$(arg rokae_command_filter_mode)"
+						command_filter_max_velocity="$(arg rokae_command_filter_max_velocity)"
+						command_filter_max_acceleration="$(arg rokae_command_filter_max_acceleration)"
+						command_filter_max_jerk="$(arg rokae_command_filter_max_jerk)"
+					gripper_type="${left_rokae_gripper_type}"
+					gripper_pad="${left_gripper_pad}"
+					hand_type="${left_rokae_hand_type}"
+					payload_end_effector_type="${left_gripper_type if left_gripper_type != '' else left_hand_type}"
+					load_mass="$(arg left_load_mass)"
+						load_cog="$(arg left_load_cog)"
+						load_inertia="$(arg left_load_inertia)"/>
+			</hardware>
+			<xacro:if value="${left_drive_type == 'rokae_rs485'}">
+				<xacro:side_arm_ee_block side="left" mode="real" hand_type="${left_rokae_hand_type}" gripper_type="${left_rokae_gripper_type}"/>
+			</xacro:if>
+			<xacro:unless value="${left_drive_type == 'rokae_rs485'}"><xacro:ar5_interfaces name="left"/></xacro:unless>
+		</ros2_control>
+
+		<ros2_control name="ar5_right_system" type="system">
+			<hardware>
+				<xacro:rokae_side_hardware_block
+						side="right"
+						arm_ip="$(arg right_arm_ip)"
+						local_ip="$(arg right_local_ip)"
+						cpu_affinity="$(arg right_arm_cpu_affinity)"
+						ctrl_mode="${rokae_ctrl_mode}"
+						command_filter_mode="$(arg rokae_command_filter_mode)"
+						command_filter_max_velocity="$(arg rokae_command_filter_max_velocity)"
+						command_filter_max_acceleration="$(arg rokae_command_filter_max_acceleration)"
+						command_filter_max_jerk="$(arg rokae_command_filter_max_jerk)"
+					gripper_type="${right_rokae_gripper_type}"
+					gripper_pad="${right_gripper_pad}"
+					hand_type="${right_rokae_hand_type}"
+					payload_end_effector_type="${right_gripper_type if right_gripper_type != '' else right_hand_type}"
+					load_mass="$(arg right_load_mass)"
+						load_cog="$(arg right_load_cog)"
+						load_inertia="$(arg right_load_inertia)"/>
+			</hardware>
+			<xacro:if value="${right_drive_type == 'rokae_rs485'}">
+				<xacro:side_arm_ee_block side="right" mode="real" hand_type="${right_rokae_hand_type}" gripper_type="${right_rokae_gripper_type}"/>
+			</xacro:if>
+			<xacro:unless value="${right_drive_type == 'rokae_rs485'}"><xacro:ar5_interfaces name="right"/></xacro:unless>
+		</ros2_control>
+
+		<!-- juxie CAN: body_joint1~2 + head_joint1~2 (motor_ids order must match) -->
+		<ros2_control name="juxie_body" type="system">
+			<hardware>
+				<plugin>juxie_ros2_control/JxHardware</plugin>
+				<param name="can_interface">$(arg body_can_interface)</param>
+				<param name="motor_ids">1,2,3,4</param>
+				<param name="control_period_ms">2</param>
+				<param name="max_position_step_nct">25</param>
+				<param name="max_position_accel_nct">5</param>
+			</hardware>
+			<xacro:stand_interfaces lift_movable="false"/>
+		</ros2_control>
+
+		<!-- lift_joint has no CAN motor on S2; mock only when URDF exposes lift -->
+		<xacro:if value="${lift_movable}">
+			<ros2_control name="stand_lift" type="system">
+				<hardware>
+					<plugin>mock_components/GenericSystem</plugin>
+				</hardware>
+				<joint name="lift_joint">
+					<command_interface name="position"/>
+					<state_interface name="position"/>
+					<state_interface name="velocity"/>
+					<state_interface name="effort"/>
+				</joint>
+			</ros2_control>
+		</xacro:if>
+
+		<xacro:external_ee_systems
+				usb_left_port="$(arg usb_left_port)"
+				usb_right_port="$(arg usb_right_port)"
+				usb_baudrate="$(arg usb_baudrate)"
+				left_ee_rw_rate="$(arg left_ee_rw_rate)"
+				right_ee_rw_rate="$(arg right_ee_rw_rate)"
+				left_ee_can_interface="$(arg left_ee_can_interface)"
+				right_ee_can_interface="$(arg right_ee_can_interface)"
+				left_ee_rs485_channel="$(arg left_ee_rs485_channel)"
+				right_ee_rs485_channel="$(arg right_ee_rs485_channel)"
+				left_ee_modbus_slave_id="$(arg left_ee_modbus_slave_id)"
+				right_ee_modbus_slave_id="$(arg right_ee_modbus_slave_id)"
+				left_read_tactile="$(arg left_read_tactile)"
+				right_read_tactile="$(arg right_read_tactile)"/>
+	</xacro:if>
+
+	<xacro:unless value="${is_real_hardware}">
+		<ros2_control name="fiveages_s2r_system" type="system">
+			<hardware>
+				<xacro:simulation_hardware_plugin hardware_type="$(arg ros2_control_hardware_type)"/>
+			</hardware>
+			<xacro:stand_interfaces lift_movable="${lift_movable}"/>
+			<xacro:dual_arm_ee_block mode="sim"/>
+		</ros2_control>
+	</xacro:unless>
+
+</robot>

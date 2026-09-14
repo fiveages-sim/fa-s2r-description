@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<robot name="FiveAges S2R" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:arg name="collider" default="simple"/>
+    <xacro:arg name="eef_fixed_joints" default="false"/>
+    <xacro:arg name="variant" default="v0"/>
+    <!-- Provisional S2 torso connection; calibrate against the S2R assembly. -->
+    <xacro:arg name="torso_mount_xyz" default="-0.00076989 0 0.087931"/>
+    <xacro:arg name="torso_mount_rpy" default="0 0 0"/>
+    <xacro:arg name="left_arm_mount_xyz" default="0 0.068 0"/>
+    <xacro:arg name="right_arm_mount_xyz" default="0 -0.068 0"/>
+    <xacro:arg name="left_arm_mount_rpy" default="-1.5707963267948966 1.5707963267948966 0"/>
+    <xacro:arg name="right_arm_mount_rpy" default="1.5707963267948966 1.5707963267948966 0"/>
+
+    <xacro:arg name="type" default=""/>
+    <xacro:arg name="left_type" default=""/>
+    <xacro:arg name="right_type" default=""/>
+    <xacro:arg name="left_tcp_offset_xyz" default="0 0 0"/>
+    <xacro:arg name="left_tcp_offset_rpy" default="0 0 0"/>
+    <xacro:arg name="right_tcp_offset_xyz" default="0 0 0"/>
+    <xacro:arg name="right_tcp_offset_rpy" default="0 0 0"/>
+    <xacro:property name="type_arg" value="$(arg type)"/>
+    <xacro:property name="left_type_arg" value="$(arg left_type)"/>
+    <xacro:property name="right_type_arg" value="$(arg right_type)"/>
+    <xacro:property name="effective_left_type" value="${left_type_arg if left_type_arg != '' else type_arg}"/>
+    <xacro:property name="effective_right_type" value="${right_type_arg if right_type_arg != '' else type_arg}"/>
+
+    <xacro:include filename="$(find ar5_ccs_description)/xacro/eef_type_resolver.xacro"/>
+    <xacro:set_side_eef_types side="left" type_key="${effective_left_type}"/>
+    <xacro:set_side_eef_types side="right" type_key="${effective_right_type}"/>
+
+    <xacro:property name="head_variant" value="stand"/>
+
+    <xacro:property name="lift_movable" value="${'$(arg variant)' != 'v0'}"/>
+
+    <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/stand.xacro"/>
+    <xacro:stand collider="$(arg collider)" lift_movable="${lift_movable}"/>
+
+    <!-- Waist planning reference frame: fixed on base_link at lift_joint lower limit (q=0, fully down) -->
+    <link name="body_base"/>
+    <joint name="body_base_joint" type="fixed">
+        <origin xyz="0 0 -0.378" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="body_base"/>
+    </joint>
+
+    <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/torso.xacro"/>
+    <xacro:torso
+            variant="$(arg variant)"
+            collider="$(arg collider)"
+            parent_link="stand_link3"
+            mount_joint_name="torso_mount_joint"
+            mount_joint_type="fixed"
+            mount_origin_xyz="$(arg torso_mount_xyz)"
+            mount_origin_rpy="$(arg torso_mount_rpy)"/>
+
+    <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/head.xacro"/>
+    <xacro:head variant="${head_variant}" collider="$(arg collider)"/>
+
+    <!-- WCE3 dual-arm poses relative to the S2 arm_base frame. -->
+    <joint name="left_arm_base_joint" type="fixed">
+        <parent link="arm_base"/>
+        <child link="left_base_link"/>
+        <origin xyz="$(arg left_arm_mount_xyz)" rpy="$(arg left_arm_mount_rpy)"/>
+    </joint>
+    <joint name="right_arm_base_joint" type="fixed">
+        <parent link="arm_base"/>
+        <child link="right_base_link"/>
+        <origin xyz="$(arg right_arm_mount_xyz)" rpy="$(arg right_arm_mount_rpy)"/>
+    </joint>
+    <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
+	<xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)" skin="fiveages"/>
+	<xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)" skin="fiveages"/>
+
+	<link name="left_tcp_offset"/>
+	<joint name="left_tcp_offset_joint" type="fixed">
+		<parent link="left_tcp"/>
+		<child link="left_tcp_offset"/>
+		<origin xyz="$(arg left_tcp_offset_xyz)" rpy="$(arg left_tcp_offset_rpy)"/>
+	</joint>
+	<link name="right_tcp_offset"/>
+	<joint name="right_tcp_offset_joint" type="fixed">
+		<parent link="right_tcp"/>
+		<child link="right_tcp_offset"/>
+		<origin xyz="$(arg right_tcp_offset_xyz)" rpy="$(arg right_tcp_offset_rpy)"/>
+	</joint>
+
+    <xacro:include filename="$(find ar5_ccs_description)/xacro/eefs.xacro"/>
+    <xacro:EndEffectors
+        eef_fixed_joints="$(arg eef_fixed_joints)"
+        left_hand_type="${left_hand_type}"
+        left_gripper_type="${left_gripper_type}"
+        left_gripper_pad="${left_gripper_pad}"
+        right_hand_type="${right_hand_type}"
+        right_gripper_type="${right_gripper_type}"
+        right_gripper_pad="${right_gripper_pad}"/>
+</robot>
