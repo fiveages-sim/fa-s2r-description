@@ -1,7 +1,7 @@
 /**:
   ros__parameters:
-    linear_scale: 0.01
-    angular_scale: 0.025
+    linear_scale: 0.1
+    angular_scale: 0.25
 
     marker_fixed_frame: base_link
     enable_vr: true
