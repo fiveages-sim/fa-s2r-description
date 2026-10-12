@@ -18,6 +18,7 @@
   <exec_depend>basic_joint_controller</exec_depend>
   <exec_depend>adaptive_gripper_controller</exec_depend>
   <exec_depend>rokae_ros2_control</exec_depend>
+  <exec_depend>inex_ros2_control</exec_depend>
   <exec_depend>juxie_ros2_control</exec_depend>
   <exec_depend>modbus_ros2_control</exec_depend>
   <exec_depend>can_ros2_control</exec_depend>
