@@ -65,7 +65,7 @@ ocs2_arm_controller:
     movej_interpolation_type: doubles
     home_interpolation_type: doubles
 
-    hold_position_threshold: 0.01
+    hold_position_threshold: 0.1
 
     cartesian_defaults:
       frame_id: arm_base
