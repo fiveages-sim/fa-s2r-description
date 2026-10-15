@@ -63,7 +63,7 @@ xacro "$(ros2 pkg prefix --share fiveages_s2r_description)/xacro/ros2_control/ro
 
 仅维护固定底座的四份全身配置，不提供 `mobile_base`：可升降款为 `fixed_base` / `fixed_base_tcp`（19 维），默认固定立柱 `v0` 为 `fixed_base_v0` / `fixed_base_v0_tcp`（18 维）。手臂参数分别以 W2R 的精定位 / TCP 档为基准：R scaling 为 0.05 / 0.001，预测时域为 1.0 / 0.4 s，末端过程权重为位置/姿态 `100/50` / `10/5`，终端权重为 `200/100` / `20/10`。精定位臂软限速 ±1.07 rad/s；TCP 档 J1–J4 为 ±2.07、J5–J7 为 ±2.57 rad/s。
 
-R 为正对角矩阵，每臂对角值 `[0.5, 0.5, 0.5, 0.5, 0.1, 0.1, 0.1]`；升降对角值 1.0、腰偏航 2.0、腰俯仰 3.0、头部各 0.1。升降/腰部速度沿用本机设置，头部软限速按 URDF 调整为 ±1.0 rad/s。精定位档默认关闭 HOME 参考并使用 `HEAD_DISABLE`，TCP 档默认打开 HOME 参考并使用 `HEAD_GAZE`；垂直注视权重仍为 0。身体模式保留 `HM_DUAL_RELATIVE_FIXED_BASE`，保留立柱专用锁定、俯仰偏置和现有约束集合，不引入 M6 腕部耦合。
+R 为正对角矩阵，每臂对角值 `[0.5, 0.5, 0.5, 0.5, 0.1, 0.1, 0.1]`；升降对角值 1.0、腰偏航 2.0、腰俯仰 3.0、头部各 0.1。升降/腰部速度沿用本机设置，头部软限速按 URDF 调整为 ±1.0 rad/s。四份配置均启用 `bodyTrackingEE` 与 `headTrackingEE`（头部位置/姿态权重 `5/5`），因此身体模式「跟随」与头部模式「追踪」（`HEAD_TRACKING`，目标为 `model_information.headFrame`）都可在运行时选择；默认头部模式仍为精定位档 `HEAD_DISABLE`、TCP 档 `HEAD_GAZE`，垂直注视权重仍为 0。身体模式保留 `HM_DUAL_RELATIVE_FIXED_BASE`，保留立柱专用锁定、俯仰偏置和现有约束集合，不引入 M6 腕部耦合。
 
 配置加载顺序：`common.yaml` → `ros2_controllers.yaml` → variant 覆盖。
 模型默认 v0，固定立柱必须加载 `v0.yaml`。
