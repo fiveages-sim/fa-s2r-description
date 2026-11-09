@@ -33,6 +33,8 @@ check_urdf /tmp/s2r-lift.urdf
 支持与珞石组件一致的 `type`、`left_type`、`right_type`、`eef_fixed_joints`，
 以及左右 `tcp_offset_xyz/rpy` 参数；碰撞参数 `collider` 默认 `simple`。
 
+DH-3-7 使用 `type:=dh_3_7`，或分别设置 `left_type` / `right_type`。真机末端仅支持 `usb` / `usb_rs485`，串口和从站号配置见 [DH-3-7 配置说明](../../../robot-descriptions-common/gripper/dh_description/README.md#5-robot-integration)。
+
 ## ros2_control 硬件描述
 
 入口为 `xacro/ros2_control/robot.xacro`，默认使用 `mock_components`。
