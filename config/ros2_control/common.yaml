@@ -2,7 +2,7 @@
 
 controller_manager:
   ros__parameters:
-    update_rate: 100  # Hz
+    update_rate: 500  # Hz
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
@@ -34,7 +34,7 @@ controller_manager:
 
 ocs2_arm_controller:
   ros__parameters:
-    update_rate: 100  # Hz
+    update_rate: 500  # Hz
     mpc_frequency: 50
     info_file_name: task
     joints:
@@ -83,7 +83,7 @@ ocs2_arm_controller:
 ocs2_wbc_controller:
   ros__parameters:
     movej_max_velocity: 1.2
-    update_rate: 100
+    update_rate: 500
     mpc_frequency: 50
     info_file_name: fixed_base
     # [lift_joint | body_joint1~2 | left x7 | right x7 | head x2]
@@ -157,7 +157,7 @@ ocs2_wbc_controller:
 
 head_joint_controller:
   ros__parameters:
-    update_rate: 100
+    update_rate: 500
     joints:
       - head_joint1
       - head_joint2
@@ -175,7 +175,7 @@ head_joint_controller:
 body_joint_controller:
   ros__parameters:
     movej_max_velocity: 1.2
-    update_rate: 100
+    update_rate: 500
     # lift_joint: lift [m]; body_joint1: rotation [rad]; body_joint2: pitch [rad]
     joints:
       - lift_joint
