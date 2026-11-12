@@ -35,7 +35,7 @@ controller_manager:
 ocs2_arm_controller:
   ros__parameters:
     update_rate: 500  # Hz
-    mpc_frequency: 50
+    mpc_frequency: 100
     info_file_name: task
     joints:
       - left_joint1
@@ -84,7 +84,7 @@ ocs2_wbc_controller:
   ros__parameters:
     movej_max_velocity: 1.2
     update_rate: 500
-    mpc_frequency: 50
+    mpc_frequency: 100
     info_file_name: fixed_base
     # [lift_joint | body_joint1~2 | left x7 | right x7 | head x2]
     joints:
