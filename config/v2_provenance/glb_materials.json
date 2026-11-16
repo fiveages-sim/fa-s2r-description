@@ -1,0 +1,335 @@
+{
+  "coordinate_conversion": "(x,y,z)->(x,-z,y); stored as GLB root node; URDF origin and scale unchanged",
+  "palette_references": {
+    "orange": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-fiveages/common/w2_common_description/meshes/torso/torso.glb",
+      "material": "color"
+    },
+    "paint": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-fiveages/common/w2_common_description/meshes/stand/link1.glb",
+      "material": "paint"
+    },
+    "metal": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-fiveages/common/w2_common_description/meshes/stand/link3.glb",
+      "material": "metal  waist.001"
+    },
+    "screen": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-fiveages/common/w2_common_description/meshes/head/head_pitch.glb",
+      "material": "paint"
+    },
+    "light": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-fiveages/common/w2_common_description/meshes/head/head_pitch.glb",
+      "material": "light"
+    },
+    "plastic": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-common/sensor_models/meshes/orbbec/336.glb",
+      "material": "black plastic"
+    },
+    "camera": {
+      "file": "/home/fiveages/distrobox/ubuntu24/workspace/fa_w2_ws/src/robot-descriptions-common/sensor_models/meshes/orbbec/336.glb",
+      "material": "camera"
+    }
+  },
+  "assets": [
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/base_link.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/base_link.glb",
+      "bounds_m": [
+        [
+          -0.320499986410141,
+          -0.3182884752750397,
+          -0.030000003054738045
+        ],
+        [
+          0.3201192319393158,
+          0.31828853487968445,
+          0.4076177775859833
+        ]
+      ],
+      "triangles": 115845,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black metal",
+          "reference": "metal"
+        },
+        {
+          "source_material": "orange plastic",
+          "reference": "orange"
+        },
+        {
+          "source_material": "black plastic",
+          "reference": "paint"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link2.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link2.glb",
+      "bounds_m": [
+        [
+          -0.10542003810405731,
+          -0.10485318303108215,
+          -8.670662410281693e-09
+        ],
+        [
+          0.10500247776508331,
+          0.10556957125663757,
+          0.4648849070072174
+        ]
+      ],
+      "triangles": 36102,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black plastic",
+          "reference": "paint"
+        },
+        {
+          "source_material": "orange plastic",
+          "reference": "orange"
+        },
+        {
+          "source_material": "black metal",
+          "reference": "metal"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link3.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link3.glb",
+      "bounds_m": [
+        [
+          -0.10903890430927277,
+          -0.1183159351348877,
+          -0.01779676415026188
+        ],
+        [
+          0.11147992312908173,
+          0.1183270812034607,
+          0.1902129352092743
+        ]
+      ],
+      "triangles": 52207,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "orange plastic",
+          "reference": "orange"
+        },
+        {
+          "source_material": "black plastic",
+          "reference": "paint"
+        },
+        {
+          "source_material": "black metal",
+          "reference": "metal"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link4.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link4.glb",
+      "bounds_m": [
+        [
+          -0.06849999725818634,
+          -0.06849999725818634,
+          -0.06750000268220901
+        ],
+        [
+          0.06849999725818634,
+          0.06849999725818634,
+          0.11400000005960464
+        ]
+      ],
+      "triangles": 9602,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black plastic",
+          "reference": "paint"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link5.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link5.glb",
+      "bounds_m": [
+        [
+          -0.09857102483510971,
+          -0.17618310451507568,
+          -0.0031970092095434666
+        ],
+        [
+          0.10947587341070175,
+          0.1762761026620865,
+          0.5544960498809814
+        ]
+      ],
+      "triangles": 169703,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black plastic",
+          "reference": "paint"
+        },
+        {
+          "source_material": "orange plastic",
+          "reference": "orange"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link6.1.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link6.1.glb",
+      "bounds_m": [
+        [
+          -0.01970011554658413,
+          -0.012512345798313618,
+          -0.025550002232193947
+        ],
+        [
+          0.06971669942140579,
+          0.012799999676644802,
+          0.004450000356882811
+        ]
+      ],
+      "triangles": 45971,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black plastic",
+          "reference": "plastic"
+        },
+        {
+          "source_material": "camera",
+          "reference": "camera"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link6.2.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link6.2.glb",
+      "bounds_m": [
+        [
+          -0.01970011554658413,
+          -0.012512345798313618,
+          -0.025550002232193947
+        ],
+        [
+          0.06971669942140579,
+          0.012799999676644802,
+          0.004450000356882811
+        ]
+      ],
+      "triangles": 45971,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black plastic",
+          "reference": "plastic"
+        },
+        {
+          "source_material": "camera",
+          "reference": "camera"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link6.5.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link6.5.glb",
+      "bounds_m": [
+        [
+          -0.026000000536441803,
+          -0.03099999949336052,
+          -0.008500000461935997
+        ],
+        [
+          0.02800000086426735,
+          0.025485992431640625,
+          0.17599999904632568
+        ]
+      ],
+      "triangles": 4520,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black metal",
+          "reference": "metal"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link7.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link7.glb",
+      "bounds_m": [
+        [
+          -0.06669999659061432,
+          -0.08466804027557373,
+          -0.06550002843141556
+        ],
+        [
+          0.11630047857761383,
+          0.08466673642396927,
+          0.16606199741363525
+        ]
+      ],
+      "triangles": 101900,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black plastic",
+          "reference": "paint"
+        },
+        {
+          "source_material": "orange plastic",
+          "reference": "orange"
+        },
+        {
+          "source_material": "camera",
+          "reference": "camera"
+        },
+        {
+          "source_material": "screen",
+          "reference": "screen"
+        },
+        {
+          "source_material": "Material",
+          "reference": "light"
+        }
+      ]
+    },
+    {
+      "file": "urdf/meshes/fiveages_s2r_description/body/link8.glb",
+      "source": "/home/fiveages/\u4e0b\u8f7d/lizhu2.0urdf/meshes/link8.glb",
+      "bounds_m": [
+        [
+          -0.014511152170598507,
+          -0.014508326537907124,
+          -0.035950127989053726
+        ],
+        [
+          0.10951115190982819,
+          0.014520055614411831,
+          5.000010060030036e-05
+        ]
+      ],
+      "triangles": 63386,
+      "stl_bounds_and_triangle_count_match": true,
+      "material_mapping": [
+        {
+          "source_material": "black metal",
+          "reference": "metal"
+        },
+        {
+          "source_material": "black plastic",
+          "reference": "plastic"
+        },
+        {
+          "source_material": "camera",
+          "reference": "camera"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 <package format="3">
   <name>fiveages_s2r_description</name>
   <version>0.1.0</version>
-  <description>S2 stand, shared torso/head, and dual AR5 CCS V2 robot model.</description>
+  <description>S2R legacy and Lizhu v2 body variants with dual AR5 CCS V2 arms.</description>
   <maintainer email="TODO@email.com">TODO</maintainer>
   <license>BSD</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

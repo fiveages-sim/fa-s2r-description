@@ -1,6 +1,6 @@
 # FiveAges S2R Description
 
-立柱固定底座人形 S2R 的 URDF / ros2_control 描述包。模型在 **`xacro/`**；立柱 / 躯干 / 头部在 [`fiveages_w2_common_description`](../fiveages_w2_common_description/README.md)；双臂与末端复用 [`ar5_ccs_description`](../../../../manipulator/Rokae/ar5_ccs_description/README.md)（`AR5_CCS_V2` 臂、`eefs.xacro`、共享 ros2_control 宏）。双臂相对 `arm_base` 的安装位姿与 [W2R](../fiveages_w2r_description/README.md) 一致。
+立柱固定底座人形 S2R 的 URDF / ros2_control 描述包。模型在 **`xacro/`**；`variant:=v2` 使用本包 `body_v2.xacro` 和 `meshes/v2/` 的 lizhu2.0 身体/头部；旧款立柱 / 躯干 / 头部在 [`fiveages_w2_common_description`](../fiveages_w2_common_description/README.md)；双臂与末端复用 [`ar5_ccs_description`](../../../../manipulator/Rokae/ar5_ccs_description/README.md)（`AR5_CCS_V2` 臂、`eefs.xacro`、共享 ros2_control 宏）。旧款双臂相对 `arm_base` 的安装位姿与 [W2R](../fiveages_w2r_description/README.md) 一致；v2 安装位置为 `0 ±0.068 0`，朝向沿用旧款。
 
 ```bash
 cd ~/ros2_ws && colcon build --packages-up-to fiveages_s2r_description --symlink-install
@@ -36,12 +36,13 @@ Launch 参数 `variant:=<key>`（或 `robot.local.yaml` 中 `platform.variant`�
 |---------|-----------|----------------------------|---------------|
 | **`v0`（默认）** | `lift_joint` **fixed**，高度锁定 | 仅 `body_joint1~2`；禁用腰升降话题 | 叠加 `config/ros2_control/v0.yaml` → `fixed_base_v0.info`（18 DOF） |
 | `""`（可升降） | `lift_joint` 棱柱，可升降 | `lift_joint` [m] + `body_joint1~2` [rad]；`waist_lifting_enabled: true` | `config/ocs2/fixed_base.info`（19 DOF） |
+| **`v2`** | lizhu2.0 全新身体/头部 GLB，升降 0～0.3 m | 升降 + 身体 2 + 双臂 14 + 头部 2 | 叠加 `v2.yaml`；复用 `fixed_base.info`（19 DOF） |
 
 **说明：**
 
 - **`v0` 为默认子款**（xacro / 未写 profile 时）：适用于无升降机构的固定立柱；URDF 将 `lift_joint` 改为 fixed，ros2_control 不暴露其命令接口，WBC / `body_joint_controller` 关节列表与 home 位姿均去掉升降维。
-- S2R 整机头部固定使用 `stand` 关节限位（偏航 ±1.3963 rad 等），**不**随 launch `variant` 改变；部件预览见 [w2_common §2.3](../fiveages_w2_common_description/README.md#23-head)。
-- `variant:=sinopec` 等 OEM 外观键会传入躯干 `torso.xacro`（规则同 W2 / S2），不影响立柱升降逻辑；双臂固定 `skin:=fiveages`。
+- S2R 整机头部统一采用与 `stand` 相同的关节限位（偏航 ±1.3963 rad 等），**不**随 launch `variant` 改变；部件预览见 [w2_common §2.3](../fiveages_w2_common_description/README.md#23-head)。
+- 旧款 `variant:=sinopec` 等 OEM 外观键会传入公共躯干 `torso.xacro`；`v2` 单独选择本包的完整新身体/头部，不走 OEM 外观分支。双臂固定 `skin:=fiveages`。
 
 ```bash
 # 固定立柱（默认，可不传 variant）
@@ -58,6 +59,48 @@ platform:
   variant: v0
 ```
 
+### v2（lizhu2.0）
+
+```bash
+ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_s2r variant:=v2
+ros2 launch ocs2_arm_controller full_body.launch.py robot:=fiveages_s2r variant:=v2
+# 分体逻辑保持原有 AR5 独立规划；按原部署方式指定 arms:=ar5_ccs_v2。
+ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_s2r variant:=v2 arms:=ar5_ccs_v2
+```
+
+也可在机器配置中设置 `platform.variant: v2`。默认仍为 `v0`，不提供新的 v2 固定款。
+
+- **整体外观**：立柱、腰部、躯干、头部及相机使用 `meshes/v2/` 的 10 个 GLB，
+  保留 lizhu 几何并参考原 S2R 的橙色/黑色材质上色。双臂继续引用 AR5 CCS V2。
+- **升降**：`lift_joint` 沿 +Z，最低点 q=0、最高点 q=0.3 m；原点相对底座
+  Z=0.1033150884871 m。`body_base` 位于最低位置的柱原点。
+- **新腰部限位**：`body_joint1` 绕 −Z，[-1.57, 1.57] rad；
+  `body_joint2` 绕 +Y，[-1.55, 1.55] rad。头偏航 +Z、±1.3963 rad，
+  头俯仰 +Y、[-0.4014, 0.5236] rad。
+- **安装**：躯干相对腰俯仰连杆 `0 0 0.0879039332087239` m；肩部原点
+  相对躯干 Z=0.45759606678865 m，左右相对 `arm_base` 为 `0 ±0.068 0`。
+  `torso_mount_*`、`left/right_arm_mount_*` 可覆盖默认值。
+- **动力学**：采用提供者确认的原 URDF 坐标和关于坐标原点的 CAD 惯性，
+  单位换算后移至质心。原始 CAD 数据、GLB 上色和坐标转换记录保存在
+  `config/v2_provenance/`。身体与头部共 151.51525296 kg，不含双臂/末端。
+- **控制**：`v2.yaml` 将全身与腰部控制器的高度映射更新为
+  `height = q + 0.5716849115129`，复用 19 维 HOME 和全身 OCS2 任务。
+  全身位置限位由 v2 规划 URDF 读取，无需复制一套限位到 `.info`。
+- **分体保留原逻辑**：`ocs2_arm_controller.robot_name` 仍为 `ar5_ccs`，继续使用
+  AR5 独立规划模型与共享 `task.info`；本包不提供 `topology:=dual` 或独立双臂任务。
+  独立 AR5 模型的默认肩距仍为 ±62 mm，整机 v2 为 ±68 mm；本次按要求保留分体路径，
+  不代表该安装差异已在分体规划中消除。
+
+现有 link6.5 仍使用旧版几何，质量/惯性已采用新版 0.43318494 kg 数据。
+`simple` 为身体包围盒碰撞，`convex` 引用完整 GLB（未做凸分解）。
+真机 CAN 零点、传动符号、额定 effort/velocity 和新装配仍需联调；升降真机驱动仍为 mock。
+
+源码校验（需 xacro、PyYAML、numpy）：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## 3. 末端执行器
 
 `type` / `left_type` / `right_type` 与 ar5_ccs **完全相同**（解析：`ar5_ccs_description/xacro/eef_type_resolver.xacro`）。
@@ -67,6 +110,8 @@ platform:
 S2R 特有：`hardware:=real` 时臂走 Rokae / INEX（`arm_hardware_driver:=rokae|inex`）+ `juxie_body`（腰头 CAN）；外接 `usb` / `usb_can` 末端逻辑与 ar5_ccs 共用 `external_ee_systems`。升降关节在真机下仍为 mock（`stand_lift`）。
 
 ## 4. 平台与模型
+
+下表为旧款；v2 的身体/头部、安装尺寸与资源位置见上方「v2（lizhu2.0）」说明。
 
 | 层级 | 包 / xacro | 说明 |
 |------|------------|------|
@@ -83,7 +128,7 @@ OCS2 全身规划保留固定底座配置，不提供 `mobile_base`。可升降�
 
 WBC 与 W2 一样配置了 **`homeJointReference`**：未排除的关节会被软拉向控制器 HOME（`mu` 与关节限位同量级）。可升降款排除 `lift_joint`；`v0` 不排除腰关节。四份配置均启用 `bodyTrackingEE` 与 `headTrackingEE`（头部位置/姿态权重 `5/5`），因此身体模式「跟随」与头部模式「追踪」（`HEAD_TRACKING`，目标为 `model_information.headFrame`）都可在运行时选择。默认头部模式仍为：精定位档关闭 HOME 参考、使用 `HEAD_DISABLE`；两份 TCP 档打开 HOME 参考、使用 `HEAD_GAZE`。身体模式保留 `HM_DUAL_RELATIVE_FIXED_BASE`，立柱的锁定索引、俯仰偏置和现有约束集合保持不变；不引入 M6 腕部耦合，也不照搬 W2 四腰关节布局。头部垂直注视权重保留本机的 0。
 
-立柱网格：将 SolidWorks STL 放入 `fiveages_w2_common_description/meshes/stand/`（见该包 `meshes/stand/README.md`）。
+旧款立柱网格：将 SolidWorks STL 放入 `fiveages_w2_common_description/meshes/stand/`（见该包 `meshes/stand/README.md`）。
 
 ## 5. ros2_control 架构
 

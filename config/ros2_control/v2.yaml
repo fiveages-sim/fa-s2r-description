@@ -1,0 +1,9 @@
+# Lizhu 2.0 body, 19 DOF. Joint limits are read from the v2 planning URDF.
+ocs2_wbc_controller:
+  ros__parameters:
+    waist_single_joint_offset: 0.5716849115129
+
+body_joint_controller:
+  ros__parameters:
+    waist_single_joint_offset: 0.5716849115129
+
