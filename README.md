@@ -75,7 +75,7 @@ ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_s2r variant
 - **升降**：`lift_joint` 沿 +Z，最低点 q=0、最高点 q=0.3 m；原点相对底座
   Z=0.1033150884871 m。`body_base` 位于最低位置的柱原点。
 - **新腰部限位**：`body_joint1` 绕 −Z，[-1.57, 1.57] rad；
-  `body_joint2` 绕 +Y，[-1.55, 1.55] rad。头偏航 +Z、±1.3963 rad，
+  `body_joint2` 绕 +Y，−45°～85°（[-0.7853981634, 1.4835298642] rad）。头偏航 +Z、±1.3963 rad，
   头俯仰 +Y、[-0.4014, 0.5236] rad。
 - **安装**：躯干相对腰俯仰连杆 `0 0 0.0879039332087239` m；肩部原点
   相对躯干 Z=0.45759606678865 m，左右相对 `arm_base` 为 `0 ±0.068 0`。

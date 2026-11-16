@@ -94,7 +94,7 @@ class V2ModelTests(unittest.TestCase):
     def test_legacy_defaults_and_v2_limits(self):
         expected = {'v0':(18,None,None,(-3.141592653589793,3.141592653589793),(-.785,1.57),.062),
                     '':(19,'0 0 1',.29,(-3.141592653589793,3.141592653589793),(-.785,1.57),.062),
-                    'v2':(19,'0 0 1',.3,(-1.57,1.57),(-1.55,1.55),.068)}
+                    'v2':(19,'0 0 1',.3,(-1.57,1.57),(-0.7853981633974483,1.4835298641951802),.068)}
         for variant,(dof,axis,upper,yaw,pitch,shoulder) in expected.items():
             with self.subTest(variant=variant):
                 root = expand(variant)
