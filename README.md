@@ -1,6 +1,6 @@
 # FiveAges S2R Description
 
-立柱固定底座人形 S2R 的 URDF / ros2_control 描述包。模型在 **`xacro/`**；`variant:=v2` 使用本包 `body_v2.xacro` 和 `meshes/v2/` 的 lizhu2.0 身体/头部；旧款立柱 / 躯干 / 头部在 [`fiveages_w2_common_description`](../fiveages_w2_common_description/README.md)；双臂与末端复用 [`ar5_ccs_description`](../../../../manipulator/Rokae/ar5_ccs_description/README.md)（`AR5_CCS_V2` 臂、`eefs.xacro`、共享 ros2_control 宏）。旧款双臂相对 `arm_base` 的安装位姿与 [W2R](../fiveages_w2r_description/README.md) 一致；v2 安装位置为 `0 ±0.068 0`，朝向沿用旧款。
+立柱固定底座人形 S2R 的 URDF / ros2_control 描述包。模型在 **`xacro/`**；`variant:=v2` 使用本包 `body_v2.xacro`，网格统一引用 `fiveages_w2_common_description/meshes/` 中的 lizhu2.0 v2 资源；旧款立柱 / 躯干 / 头部在 [`fiveages_w2_common_description`](../fiveages_w2_common_description/README.md)；双臂与末端复用 [`ar5_ccs_description`](../../../../manipulator/Rokae/ar5_ccs_description/README.md)（`AR5_CCS_V2` 臂、`eefs.xacro`、共享 ros2_control 宏）。旧款双臂相对 `arm_base` 的安装位姿与 [W2R](../fiveages_w2r_description/README.md) 一致；v2 安装位置为 `0 ±0.068 0`，朝向沿用旧款。
 
 ```bash
 cd ~/ros2_ws && colcon build --packages-up-to fiveages_s2r_description --symlink-install
@@ -70,7 +70,8 @@ ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_s2r variant
 
 也可在机器配置中设置 `platform.variant: v2`。默认仍为 `v0`，不提供新的 v2 固定款。
 
-- **整体外观**：立柱、腰部、躯干、头部及相机使用 `meshes/v2/` 的 10 个 GLB，
+- **整体外观**：立柱、腰部、躯干、头部及相机使用共享包 `fiveages_w2_common_description/meshes/`
+  下 `stand/v2/`、`torso/v2/`、`head/v2/`、`sensors/v2/` 的 9 个 GLB，
   保留 lizhu 几何并参考原 S2R 的橙色/黑色材质上色。双臂继续引用 AR5 CCS V2。
 - **升降**：`lift_joint` 沿 +Z，最低点 q=0、最高点 q=0.3 m；原点相对底座
   Z=0.1033150884871 m。`body_base` 位于最低位置的柱原点。
@@ -80,9 +81,10 @@ ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_s2r variant
 - **安装**：躯干相对腰俯仰连杆 `0 0 0.0879039332087239` m；肩部原点
   相对躯干 Z=0.45759606678865 m，左右相对 `arm_base` 为 `0 ±0.068 0`。
   `torso_mount_*`、`left/right_arm_mount_*` 可覆盖默认值。
+- **躯干相机**：`body_camera1`、`body_camera2` 共用 `body_camera.glb`，
+  并统一采用 body_camera1 的质量、质心和质心惯性；各自安装位置与朝向保留。
 - **动力学**：采用提供者确认的原 URDF 坐标和关于坐标原点的 CAD 惯性，
-  单位换算后移至质心。原始 CAD 数据、GLB 上色和坐标转换记录保存在
-  `config/v2_provenance/`。身体与头部共 151.51525296 kg，不含双臂/末端。
+  单位换算后移至质心。身体与头部共 151.51525296 kg，不含双臂/末端。
 - **控制**：`v2.yaml` 将全身与腰部控制器的高度映射更新为
   `height = q + 0.5716849115129`，复用 19 维 HOME 和全身 OCS2 任务。
   全身位置限位由 v2 规划 URDF 读取，无需复制一套限位到 `.info`。

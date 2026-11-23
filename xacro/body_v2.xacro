@@ -17,7 +17,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/base_link.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/base.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -32,7 +32,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/base_link.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/base.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -46,7 +46,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link2.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link1.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -61,7 +61,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link2.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link1.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -75,7 +75,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link3.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link2.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -90,7 +90,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link3.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link2.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -104,7 +104,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link4.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link3.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -119,7 +119,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link4.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link3.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -133,7 +133,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link5.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/torso/v2/torso.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -148,7 +148,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link5.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/torso/v2/torso.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -162,7 +162,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link6.1.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -177,21 +177,21 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link6.1.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
         </link>
         <link name="body_camera2">
             <inertial>
-                <origin rpy="0 0 0" xyz="0.025262867 -0.00024093279 -0.015683789" />
+                <origin rpy="0 0 0" xyz="0.025262867 -0.00024093279 -0.015783789" />
                 <mass value="0.10502743" />
-                <inertia ixx="1.72265611118e-05" ixy="-2.7443175012e-08" ixz="2.13610820524e-07" iyy="8.20132794893e-05" iyz="7.84186301737e-08" izz="7.8953519985e-05" />
+                <inertia ixx="1.72265612272e-05" ixy="-2.7443175012e-08" ixz="2.1361042098e-07" iyy="8.20132736047e-05" iyz="7.84186253474e-08" izz="7.8953519985e-05" />
             </inertial>
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link6.2.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -206,7 +206,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link6.2.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -220,7 +220,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link6.5.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_yaw.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -235,7 +235,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link6.5.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_yaw.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -249,7 +249,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link7.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_pitch.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -264,7 +264,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link7.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_pitch.glb" />
                     </geometry>
                 </collision>
             </xacro:if>
@@ -278,7 +278,7 @@
             <visual>
                 <origin rpy="0 0 0" xyz="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link8.glb" />
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/head_camera.glb" />
                 </geometry>
             </visual>
             <xacro:if value="${collider == 'simple'}">
@@ -293,7 +293,7 @@
                 <collision>
                     <origin rpy="0 0 0" xyz="0 0 0" />
                     <geometry>
-                        <mesh filename="file://$(find fiveages_s2r_description)/meshes/v2/link8.glb" />
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/head_camera.glb" />
                     </geometry>
                 </collision>
             </xacro:if>

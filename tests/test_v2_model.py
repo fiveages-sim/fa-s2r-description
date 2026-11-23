@@ -4,7 +4,6 @@ Requires xacro, PyYAML and numpy. Uses source package paths rather than ROS daem
 """
 from pathlib import Path
 import importlib
-import json
 import sys
 import types
 import unittest
@@ -114,17 +113,52 @@ class V2ModelTests(unittest.TestCase):
     def test_v2_body_mass_and_full_appearance(self):
         root = expand()
         links = self.check_tree(root,19)
-        body = json.loads((PACKAGE/'config/v2_provenance/cad_mass_properties.json').read_text())['links']
-        names = dict(zip(['base_link','link2','link3','link4','link5','link6.1','link6.2','link6.5','link7','link8'],
-                         ['base_link','stand_link1','stand_link2','stand_link3','body_link4','body_camera1','body_camera2','head_link1','head_link2','head_camera']))
-        for old,new in names.items():
-            link = links[new]
-            self.assertAlmostEqual(float(link.find('inertial/mass').get('value')),body[old]['mass'])
-            self.assertIn('/meshes/v2/',link.find('visual/geometry/mesh').get('filename'))
+        expected_masses = {
+            'base_link': 99.098079,
+            'stand_link1': 21.526572,
+            'stand_link2': 7.2206064,
+            'stand_link3': 5.7111749,
+            'body_link4': 15.062973,
+            'body_camera1': 0.10502743,
+            'body_camera2': 0.10502743,
+            'head_link1': 0.43318494,
+            'head_link2': 2.0873742,
+            'head_camera': 0.16523366,
+        }
+        for name,mass in expected_masses.items():
+            link = links[name]
+            self.assertAlmostEqual(float(link.find('inertial/mass').get('value')),mass)
+            mesh = Path(link.find('visual/geometry/mesh').get('filename').removeprefix('file://'))
+            shared_meshes = Path(PACKAGES['fiveages_w2_common_description'])/'meshes'
+            self.assertTrue(mesh.is_relative_to(shared_meshes))
+            self.assertEqual(mesh.parent.name,'v2')
             self.assertIsNone(link.find('visual/material'))
-        self.assertAlmostEqual(sum(float(links[name].find('inertial/mass').get('value')) for name in names.values()),151.51525296)
+        self.assertAlmostEqual(sum(float(links[name].find('inertial/mass').get('value')) for name in expected_masses),151.51525296)
         self.assertEqual(root.find("joint[@name='head_joint1']/axis").get('xyz'),'0 0 1')
         self.assertEqual(root.find("joint[@name='head_joint2']/axis").get('xyz'),'0 1 0')
+
+    def test_body_cameras_share_asset_and_inertial_with_distinct_mounts(self):
+        root = expand()
+        cameras = [root.find(f"link[@name='body_camera{i}']") for i in (1,2)]
+        for tag in ['inertial','visual','collision']:
+            self.assertEqual(ET.tostring(cameras[0].find(tag)),
+                             ET.tostring(cameras[1].find(tag)))
+        mesh = cameras[0].find('visual/geometry/mesh').get('filename')
+        self.assertTrue(mesh.endswith('/sensors/v2/body_camera.glb'))
+        expected_mounts = {
+            'body_camera1_joint': ([0.0953754267423855, 0.0249999999990852, 0.0665133286334955],
+                                   [-2.25671072282901, 0, -1.57079632678594]),
+            'body_camera2_joint': ([0.0988136910605177, 0.0249999999954783, 0.289549659068424],
+                                   [-1.95476876223401, 0, -1.57079632678781]),
+        }
+        for name,(xyz,rpy) in expected_mounts.items():
+            joint = root.find(f"joint[@name='{name}']")
+            self.assertEqual(joint.get('type'),'fixed')
+            self.assertEqual(joint.find('parent').get('link'),'body_link4')
+            for field,expected in [('xyz',xyz),('rpy',rpy)]:
+                np.testing.assert_allclose(
+                    np.fromstring(joint.find('origin').get(field),sep=' '),
+                    expected,rtol=0,atol=1e-14)
 
     def test_control_interfaces_and_collision_modes(self):
         for hardware in ['mock_components','real','gz','isaac']:
