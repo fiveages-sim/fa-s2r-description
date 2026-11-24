@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="S2R v2 body">
+    <!--Lizhu 2.0 body from reviewed standalone package; CAD inertia shifted from link origins to COM.-->
+    <xacro:macro name="s2r_body_v2" params="collider:='simple'">
+        <link name="base_footprint" />
+        <joint name="base_footprint_joint" type="fixed">
+            <parent link="base_footprint" />
+            <child link="base_link" />
+            <origin rpy="0 0 0" xyz="0 0 0.03" />
+        </joint>
+        <link name="base_link">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-0.0079797027 -2.8732451e-05 0.088270698" />
+                <mass value="99.098079" />
+                <inertia ixx="3.67665011805" ixy="-0.00560039744753" ixz="0.0214899949206" iyy="3.66161136475" iyz="0.00160184003176" izz="5.42634748308" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/base.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="-0.000190377235 2.98023224e-08 0.188808887" />
+                    <geometry>
+                        <box size="0.640619218 0.63657701 0.437617781" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/base.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="stand_link1">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.00038147116 2.9652163e-05 0.11675904" />
+                <mass value="21.526572" />
+                <inertia ixx="1.11282745511" ixy="2.43496635564e-07" ixz="-0.00244878913941" iyy="1.10717244148" iyz="-6.48769446906e-05" izz="0.0674106425207" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link1.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="-0.000208780169 0.000358194113 0.232442449" />
+                    <geometry>
+                        <box size="0.210422516 0.210422754 0.464884916" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link1.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="stand_link2">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.00021146318 0.0037890064 0.070401396" />
+                <mass value="7.2206064" />
+                <inertia ixx="0.0432772659736" ixy="4.76413400411e-05" ixz="-1.12144041408e-05" iyy="0.0327604862297" iyz="-0.000849773667094" izz="0.0329477529809" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link2.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.00122050941 5.57303429e-06 0.0862080855" />
+                    <geometry>
+                        <box size="0.220518827 0.236643016 0.208009699" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link2.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="stand_link3">
+            <inertial>
+                <origin rpy="0 0 0" xyz="5.4179702e-05 -0.0015206207 0.03741934" />
+                <mass value="5.7111749" />
+                <inertia ixx="0.0236379920151" ixy="1.29801687106e-05" ixz="6.21726107673e-06" iyy="0.0269368441275" iyz="-0.000763554889783" izz="0.0159003593579" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link3.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0 0 0.0232499987" />
+                    <geometry>
+                        <box size="0.136999995 0.136999995 0.181500003" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/stand/v2/link3.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="body_link4">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-0.0019824663 -0.0029513591 0.25095168" />
+                <mass value="15.062973" />
+                <inertia ixx="0.359794573635" ixy="-0.00444172709754" ixz="0.00839742" iyy="0.300256379887" iyz="0.013928606274" izz="0.12853163358" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/torso/v2/torso.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.00545242429 4.64990735e-05 0.27564952" />
+                    <geometry>
+                        <box size="0.208046898 0.352459207 0.557693059" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/torso/v2/torso.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="body_camera1">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.025262867 -0.00024093279 -0.015783789" />
+                <mass value="0.10502743" />
+                <inertia ixx="1.72265612272e-05" ixy="-2.7443175012e-08" ixz="2.1361042098e-07" iyy="8.20132736047e-05" iyz="7.84186253474e-08" izz="7.8953519985e-05" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.0250082919 0.000143826939 -0.0105500009" />
+                    <geometry>
+                        <box size="0.089416815 0.0253123455 0.0300000026" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="body_camera2">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.025262867 -0.00024093279 -0.015783789" />
+                <mass value="0.10502743" />
+                <inertia ixx="1.72265612272e-05" ixy="-2.7443175012e-08" ixz="2.1361042098e-07" iyy="8.20132736047e-05" iyz="7.84186253474e-08" izz="7.8953519985e-05" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.0250082919 0.000143826939 -0.0105500009" />
+                    <geometry>
+                        <box size="0.089416815 0.0253123455 0.0300000026" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/body_camera.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="head_link1">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-6.7494966e-05 -0.0007232312 0.11368362" />
+                <mass value="0.43318494" />
+                <inertia ixx="0.00142854881607" ixy="-1.6920592088e-06" ixz="7.60690673719e-06" iyy="0.00143623972584" iyz="7.2322921028e-06" izz="0.000129377213422" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_yaw.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.00100000016 -0.00275700353 0.0837499993" />
+                    <geometry>
+                        <box size="0.0540000014 0.0564859919 0.1845" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_yaw.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="head_link2">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.03305683 -0.00027649868 0.028072455" />
+                <mass value="2.0873742" />
+                <inertia ixx="0.0242297776071" ixy="-9.35939114935e-06" ixz="-0.000656385887846" iyy="0.0242257406633" iyz="-5.30007117603e-05" izz="0.00627070839038" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_pitch.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.024800241 -6.51925802e-07 0.0502809845" />
+                    <geometry>
+                        <box size="0.183000475 0.169334777 0.231562026" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/head/v2/head_pitch.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <link name="head_camera">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.040164593 -0.00017249374 -0.0091223044" />
+                <mass value="0.16523366" />
+                <inertia ixx="1.56371570715e-05" ixy="-1.33840896165e-06" ixz="-2.11944237077e-05" iyy="0.000226297766824" iyz="-4.80403779993e-07" izz="0.000225011356997" />
+            </inertial>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/head_camera.glb" />
+                </geometry>
+            </visual>
+            <xacro:if value="${collider == 'simple'}">
+                <collision>
+                    <origin xyz="0.0474999999 5.86453825e-06 -0.0179500639" />
+                    <geometry>
+                        <box size="0.124022304 0.0290283822 0.0360001281" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+            <xacro:if value="${collider == 'convex'}">
+                <collision>
+                    <origin rpy="0 0 0" xyz="0 0 0" />
+                    <geometry>
+                        <mesh filename="file://$(find fiveages_w2_common_description)/meshes/sensors/v2/head_camera.glb" />
+                    </geometry>
+                </collision>
+            </xacro:if>
+        </link>
+        <joint name="lift_joint" type="prismatic">
+            <origin rpy="0 0 0" xyz="0 0 0.1033150884871" />
+            <parent link="base_link" />
+            <child link="stand_link1" />
+            <axis xyz="0 0 1" />
+            <limit effort="100" lower="0.0" upper="0.3" velocity="1" />
+        </joint>
+        <joint name="body_joint1" type="revolute">
+            <origin rpy="0 0 0" xyz="0 0 0.4616849115129" />
+            <parent link="stand_link1" />
+            <child link="stand_link2" />
+            <axis xyz="0 0 -1" />
+            <limit effort="100" lower="-1.57" upper="1.57" velocity="1" />
+        </joint>
+        <joint name="body_joint2" type="revolute">
+            <origin rpy="0 0 0" xyz="0 0 0.11" />
+            <parent link="stand_link2" />
+            <child link="stand_link3" />
+            <axis xyz="0 1 0" />
+            <limit effort="100" lower="-0.7853981633974483" upper="1.4835298641951802" velocity="1" />
+        </joint>
+        <joint name="torso_mount_joint" type="fixed">
+            <origin rpy="$(arg torso_mount_rpy)" xyz="$(arg torso_mount_xyz)" />
+            <parent link="stand_link3" />
+            <child link="body_link4" />
+        </joint>
+        <joint name="body_camera1_joint" type="fixed">
+            <origin rpy="-2.25671072282901 0 -1.57079632678594" xyz="0.0953754267423855 0.0249999999990852 0.0665133286334955" />
+            <parent link="body_link4" />
+            <child link="body_camera1" />
+        </joint>
+        <joint name="body_camera2_joint" type="fixed">
+            <origin rpy="-1.95476876223401 0 -1.57079632678781" xyz="0.0988136910605177 0.0249999999954783 0.289549659068424" />
+            <parent link="body_link4" />
+            <child link="body_camera2" />
+        </joint>
+        <link name="head_mount" />
+        <joint name="head_mount_joint" type="fixed">
+            <parent link="body_link4" />
+            <child link="head_mount" />
+            <origin rpy="0 0 0" xyz="-0.0234999999999315 0 0.484196066740871" />
+        </joint>
+        <joint name="head_joint1" type="revolute">
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <parent link="head_mount" />
+            <child link="head_link1" />
+            <axis xyz="0 0 1" />
+            <limit effort="500" lower="-1.3963" upper="1.3963" velocity="1" />
+        </joint>
+        <joint name="head_joint2" type="revolute">
+            <origin rpy="0 0 0" xyz="0 -0.000100000050262283 0.149999999999095" />
+            <parent link="head_link1" />
+            <child link="head_link2" />
+            <axis xyz="0 1 0" />
+            <limit effort="500" lower="-0.4014" upper="0.5236" velocity="1" />
+        </joint>
+        <joint name="head_camera_joint" type="fixed">
+            <origin rpy="-2.17642560236336 0 -1.57079632678613" xyz="0.101501169356929 0.0425010999983726 0.121617402839479" />
+            <parent link="head_link2" />
+            <child link="head_camera" />
+        </joint>
+        <link name="body_base" />
+        <joint name="body_base_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="body_base" />
+            <origin rpy="0 0 0" xyz="0 0 0.1033150884871" />
+        </joint>
+        <link name="arm_base" />
+        <joint name="arm_base_joint" type="fixed">
+            <parent link="body_link4" />
+            <child link="arm_base" />
+            <origin rpy="0 0 0" xyz="0 0 0.45759606678865" />
+        </joint>
+    </xacro:macro>
+</robot>

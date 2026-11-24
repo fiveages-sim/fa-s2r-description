@@ -4,11 +4,12 @@
     <xacro:arg name="collider" default="simple"/>
     <xacro:arg name="eef_fixed_joints" default="false"/>
     <xacro:arg name="variant" default="v0"/>
-    <!-- Provisional S2 torso connection; calibrate against the S2R assembly. -->
-    <xacro:arg name="torso_mount_xyz" default="-0.00076989 0 0.087931"/>
+    <xacro:property name="is_v2" value="${'$(arg variant)' == 'v2'}"/>
+    <!-- Variant defaults remain overridable for assembly calibration. -->
+    <xacro:arg name="torso_mount_xyz" default="${'0 0 0.0879039332087239' if is_v2 else '-0.00076989 0 0.087931'}"/>
     <xacro:arg name="torso_mount_rpy" default="0 0 0"/>
-    <xacro:arg name="left_arm_mount_xyz" default="0 0.062 0"/>
-    <xacro:arg name="right_arm_mount_xyz" default="0 -0.062 0"/>
+    <xacro:arg name="left_arm_mount_xyz" default="0 0.068 0"/>
+    <xacro:arg name="right_arm_mount_xyz" default="0 -0.068 0"/>
     <xacro:arg name="left_arm_mount_rpy" default="-1.5707963267948966 1.5707963267948966 0"/>
     <xacro:arg name="right_arm_mount_rpy" default="1.5707963267948966 1.5707963267948966 0"/>
 
@@ -33,31 +34,37 @@
 
     <xacro:property name="lift_movable" value="${'$(arg variant)' != 'v0'}"/>
 
-    <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/stand.xacro"/>
-    <xacro:stand collider="$(arg collider)" lift_movable="${lift_movable}"/>
+    <xacro:if value="${is_v2}">
+        <xacro:include filename="$(find fiveages_s2r_description)/xacro/body_v2.xacro"/>
+        <xacro:s2r_body_v2 collider="$(arg collider)"/>
+    </xacro:if>
+    <xacro:unless value="${is_v2}">
+        <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/stand.xacro"/>
+        <xacro:stand collider="$(arg collider)" lift_movable="${lift_movable}"/>
 
-    <!-- Waist planning reference frame: fixed on base_link at lift_joint lower limit (q=0, fully down) -->
-    <link name="body_base"/>
-    <joint name="body_base_joint" type="fixed">
-        <origin xyz="0 0 -0.378" rpy="0 0 0"/>
-        <parent link="base_link"/>
-        <child link="body_base"/>
-    </joint>
+        <!-- Waist planning reference frame: fixed on base_link at lift_joint lower limit (q=0, fully down) -->
+        <link name="body_base"/>
+        <joint name="body_base_joint" type="fixed">
+            <origin xyz="0 0 -0.378" rpy="0 0 0"/>
+            <parent link="base_link"/>
+            <child link="body_base"/>
+        </joint>
 
-    <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/torso.xacro"/>
-    <xacro:torso
-            variant="$(arg variant)"
-            collider="$(arg collider)"
-            parent_link="stand_link3"
-            mount_joint_name="torso_mount_joint"
-            mount_joint_type="fixed"
-            mount_origin_xyz="$(arg torso_mount_xyz)"
-            mount_origin_rpy="$(arg torso_mount_rpy)"/>
+        <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/torso.xacro"/>
+        <xacro:torso
+                variant="$(arg variant)"
+                collider="$(arg collider)"
+                parent_link="stand_link3"
+                mount_joint_name="torso_mount_joint"
+                mount_joint_type="fixed"
+                mount_origin_xyz="$(arg torso_mount_xyz)"
+                mount_origin_rpy="$(arg torso_mount_rpy)"/>
 
-    <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/head.xacro"/>
-    <xacro:head variant="${head_variant}" collider="$(arg collider)"/>
+        <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/head.xacro"/>
+        <xacro:head variant="${head_variant}" collider="$(arg collider)"/>
+    </xacro:unless>
 
-    <!-- W2R dual-arm poses relative to the S2 arm_base frame. -->
+    <!-- Full robot arm assembly; v2 uses lizhu shoulder origins. -->
     <joint name="left_arm_base_joint" type="fixed">
         <parent link="arm_base"/>
         <child link="left_base_link"/>
