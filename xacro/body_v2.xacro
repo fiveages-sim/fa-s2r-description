@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="S2R v2 body">
     <!--Lizhu 2.0 body from reviewed standalone package; CAD inertia shifted from link origins to COM.-->
+    <xacro:property name="PI" value="3.1415926535897931"/>
     <xacro:macro name="s2r_body_v2" params="collider:='simple'">
         <link name="base_footprint" />
         <joint name="base_footprint_joint" type="fixed">
@@ -317,7 +318,7 @@
             <parent link="stand_link2" />
             <child link="stand_link3" />
             <axis xyz="0 1 0" />
-            <limit effort="100" lower="-0.7853981633974483" upper="1.4835298641951802" velocity="1" />
+            <limit effort="100" lower="-${PI*45/180}" upper="${PI*80/180}" velocity="1" />
         </joint>
         <joint name="torso_mount_joint" type="fixed">
             <origin rpy="$(arg torso_mount_rpy)" xyz="$(arg torso_mount_xyz)" />

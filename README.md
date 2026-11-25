@@ -50,7 +50,7 @@ CLI 空值可能回落到默认 `v0`，请使用 profile 显式设置。
 | 身体模型 | 公共 `stand.xacro`、`torso.xacro`、`head.xacro` | 本包 `xacro/body_v2.xacro` |
 | 身体网格 | 公共包 `meshes/stand/`、`torso/`、`head/` | 公共包 `meshes/stand/v2/`、`torso/v2/`、`head/v2/`、`sensors/v2/` |
 | 腰偏航 | −Z，±π rad | −Z，±1.57 rad |
-| 腰俯仰 | +Y，−0.785～1.57 rad | +Y，−45°～85° |
+| 腰俯仰 | +Y，−45°～80° | +Y，−45°～80° |
 
 头偏航沿 +Z，范围 ±1.3963 rad；头俯仰沿 +Y，范围 −0.4014～0.5236 rad。
 升降沿 +Z，q=0 为最低点。`v0` 固定在旧款升降 q=0.19 m 的位置。
