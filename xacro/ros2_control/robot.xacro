@@ -20,6 +20,7 @@
 	<xacro:arg name="right_load_mass" default=""/>
 	<xacro:arg name="right_load_cog" default=""/>
 	<xacro:arg name="right_load_inertia" default=""/>
+	<xacro:arg name="rokae_dynamic_gravity" default="off"/>
 	<xacro:arg name="rokae_command_filter_mode" default="double_s"/>
 	<xacro:arg name="rokae_command_filter_max_velocity" default="6.0"/>
 	<xacro:arg name="rokae_command_filter_max_acceleration" default="30.0"/>
@@ -42,6 +43,8 @@
 	<xacro:arg name="right_ee_drive_type" default="none"/>
 	<xacro:arg name="arm_hardware_driver" default="rokae"/>
 	<xacro:property name="arm_driver" value="$(arg arm_hardware_driver)"/>
+	<xacro:property name="rokae_gravity_raw" value="${'$(arg rokae_dynamic_gravity)'.strip().lower()}"/>
+	<xacro:property name="rokae_gravity_mode" value="${'off' if rokae_gravity_raw == 'false' else ('external' if rokae_gravity_raw == 'true' else rokae_gravity_raw)}"/>
 	<xacro:property name="is_real_hardware" value="${'$(arg ros2_control_hardware_type)' == 'real'}"/>
 	<xacro:property name="left_drive_type" value="$(arg left_ee_drive_type)"/>
 	<xacro:property name="right_drive_type" value="$(arg right_ee_drive_type)"/>
@@ -65,6 +68,9 @@
 	<xacro:property name="configuration_validated" value="${validated_hardware_type + validated_arm_driver + validated_left_drive + validated_right_drive}"/>
 	<xacro:property name="validation_guard" value="${(1,)[0 if configuration_validated == 4 else 1]}"/>
 	<xacro:if value="${validation_guard > 0}"/>
+	<xacro:if value="${arm_driver == 'rokae' and rokae_gravity_mode not in ('off', 'external', 'body')}">
+		${xacro.fatal('rokae_dynamic_gravity must be off, external, or body')}
+	</xacro:if>
 
 	<xacro:if value="${is_real_hardware}">
 		<ros2_control name="ar5_left_system" type="system">
@@ -77,7 +83,10 @@
 					command_filter_max_acceleration="$(arg rokae_command_filter_max_acceleration)" command_filter_max_jerk="$(arg rokae_command_filter_max_jerk)"
 					gripper_type="${left_arm_gripper_type}" gripper_pad="${left_gripper_pad}" hand_type="${left_arm_hand_type}"
 					payload_end_effector_type="${left_gripper_type if left_gripper_type != '' else left_hand_type}"
-					load_mass="$(arg left_load_mass)" load_cog="$(arg left_load_cog)" load_inertia="$(arg left_load_inertia)"/>
+					load_mass="$(arg left_load_mass)" load_cog="$(arg left_load_cog)" load_inertia="$(arg left_load_inertia)"
+					dynamic_gravity_enabled="${arm_driver == 'rokae' and rokae_gravity_mode != 'off'}"
+					gravity_pose_source="${rokae_gravity_mode}" gravity_pose_topic="/arm_base_pose"
+					gravity_mount_rpy="$(arg left_arm_mount_rpy)"/>
 			</hardware>
 				<xacro:if value="${arm_driver == 'rokae' and left_drive_type == 'rokae_rs485'}">
 					<xacro:side_arm_ee_block side="left" mode="real" hand_type="${left_arm_hand_type}" gripper_type="${left_arm_gripper_type}"/>
@@ -95,7 +104,10 @@
 					command_filter_max_acceleration="$(arg rokae_command_filter_max_acceleration)" command_filter_max_jerk="$(arg rokae_command_filter_max_jerk)"
 					gripper_type="${right_arm_gripper_type}" gripper_pad="${right_gripper_pad}" hand_type="${right_arm_hand_type}"
 					payload_end_effector_type="${right_gripper_type if right_gripper_type != '' else right_hand_type}"
-					load_mass="$(arg right_load_mass)" load_cog="$(arg right_load_cog)" load_inertia="$(arg right_load_inertia)"/>
+					load_mass="$(arg right_load_mass)" load_cog="$(arg right_load_cog)" load_inertia="$(arg right_load_inertia)"
+					dynamic_gravity_enabled="${arm_driver == 'rokae' and rokae_gravity_mode != 'off'}"
+					gravity_pose_source="${rokae_gravity_mode}" gravity_pose_topic="/arm_base_pose"
+					gravity_mount_rpy="$(arg right_arm_mount_rpy)"/>
 			</hardware>
 				<xacro:if value="${arm_driver == 'rokae' and right_drive_type == 'rokae_rs485'}">
 					<xacro:side_arm_ee_block side="right" mode="real" hand_type="${right_arm_hand_type}" gripper_type="${right_arm_gripper_type}"/>
