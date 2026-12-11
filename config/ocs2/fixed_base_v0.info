@@ -272,6 +272,10 @@ homeJointReference
     activate                        true
     activateDefault                 false
     mu                              1e-3
+    fadeDistanceOff                 0.02
+    fadeDistanceOn                  0.15
+    fadeAngleOffDeg                 2.0
+    fadeAngleOnDeg                  15.0
     excludeJointIndices
     {
     }
