@@ -128,7 +128,7 @@ ddp
 
 mpc
 {
-    timeHorizon                     1.0     ; [s] 保留精定位配置的预测时域
+    timeHorizon                     0.2     ; [s]
     solutionTimeWindow              0.2     ; [s]
     coldStart                       false
 
@@ -142,8 +142,8 @@ mpc
 
 rollout
 {
-    AbsTolODE                       1e-6
-    RelTolODE                       1e-4
+    AbsTolODE                       3e-7
+    RelTolODE                       3e-5
     timeStep                        1e-2
     integratorType                  ODE45
     maxNumStepsPerSecond            100000
@@ -165,7 +165,7 @@ headTrackingEE
     muOrientation 5.0
 }
 
-; 双臂 R 对角值已补偿原限速惩罚的零速曲率，缩放后增加 2 × 0.01 / vmax²。
+; 手臂速度代价的实际对角权重为 J1–J4 0.004，J5–J7 0.003（已计入 scaling）。
 inputCost
 {
     R
@@ -178,20 +178,20 @@ inputCost
 
             (0,0)      2.0     ; body_joint1
             (1,1)      3.0     ; body_joint2
-            (2,2)      0.84937549     ; left_joint1
-            (3,3)      0.84937549     ; left_joint2
-            (4,4)      0.84937549     ; left_joint3
-            (5,5)      0.84937549     ; left_joint4
-            (6,6)      0.44937549     ; left_joint5
-            (7,7)      0.44937549     ; left_joint6
-            (8,8)      0.44937549     ; left_joint7
-            (9,9)      0.84937549     ; right_joint1
-            (10,10)    0.84937549     ; right_joint2
-            (11,11)    0.84937549     ; right_joint3
-            (12,12)    0.84937549     ; right_joint4
-            (13,13)    0.44937549     ; right_joint5
-            (14,14)    0.44937549     ; right_joint6
-            (15,15)    0.44937549     ; right_joint7
+            (2,2)    0.08    ; left_joint1
+            (3,3)    0.08    ; left_joint2
+            (4,4)    0.08    ; left_joint3
+            (5,5)    0.08    ; left_joint4
+            (6,6)    0.06    ; left_joint5
+            (7,7)    0.06    ; left_joint6
+            (8,8)    0.06    ; left_joint7
+            (9,9)    0.08    ; right_joint1
+            (10,10)  0.08    ; right_joint2
+            (11,11)  0.08    ; right_joint3
+            (12,12)  0.08    ; right_joint4
+            (13,13)  0.06    ; right_joint5
+            (14,14)  0.06    ; right_joint6
+            (15,15)  0.06    ; right_joint7
             (16,16)    0.1     ; head_joint1
             (17,17)    0.1     ; head_joint2
         }
@@ -200,14 +200,14 @@ inputCost
 
 endEffector
 {
-    muPosition                      100.0
-    muOrientation                   50.0
+    muPosition                      36.0
+    muOrientation                   12.0
 }
 
 finalEndEffector
 {
-    muPosition                      200.0
-    muOrientation                   100.0
+    muPosition                      4.0
+    muOrientation                   1.0
 }
 
 bodyRelative
@@ -294,6 +294,8 @@ jointPositionLimits
     activate                        true
     mu                              1e-3
     delta                           1e-3
+    penaltyType                     smoothThresholdBarrier
+    activationDistance              0.08
 }
 
 jointVelocityLimits
@@ -301,7 +303,7 @@ jointVelocityLimits
     ; 双臂在各自软限速的 80% 以上开始惩罚，底盘、腰、头沿用 mu 和全程惩罚。
     penaltyType                     smoothThresholdBarrier
     activationRatio                 0.8
-    armMu                           0.01563305
+    armMu                           1.5e-4
     mu                              1e-2
     delta                           1e-3
 
@@ -311,20 +313,20 @@ jointVelocityLimits
         {
             (0,0)      -0.5    ; body_joint1
             (1,0)      -0.5    ; body_joint2
-            (2,0)      -1.07   ; left_joint1
-            (3,0)      -1.07   ; left_joint2
-            (4,0)      -1.07   ; left_joint3
-            (5,0)      -1.07   ; left_joint4
-            (6,0)      -1.07   ; left_joint5
-            (7,0)      -1.07   ; left_joint6
-            (8,0)      -1.07   ; left_joint7
-            (9,0)      -1.07   ; right_joint1
-            (10,0)     -1.07   ; right_joint2
-            (11,0)     -1.07   ; right_joint3
-            (12,0)     -1.07   ; right_joint4
-            (13,0)     -1.07   ; right_joint5
-            (14,0)     -1.07   ; right_joint6
-            (15,0)     -1.07   ; right_joint7
+            (2,0)    -1.57   ; left_joint1
+            (3,0)    -1.57   ; left_joint2
+            (4,0)    -1.57   ; left_joint3
+            (5,0)    -1.57   ; left_joint4
+            (6,0)    -1.57   ; left_joint5
+            (7,0)    -1.57   ; left_joint6
+            (8,0)    -1.57   ; left_joint7
+            (9,0)    -1.57   ; right_joint1
+            (10,0)   -1.57   ; right_joint2
+            (11,0)   -1.57   ; right_joint3
+            (12,0)   -1.57   ; right_joint4
+            (13,0)   -1.57   ; right_joint5
+            (14,0)   -1.57   ; right_joint6
+            (15,0)   -1.57   ; right_joint7
             (16,0)     -1.0    ; head_joint1
             (17,0)     -1.0    ; head_joint2
         }
@@ -336,20 +338,20 @@ jointVelocityLimits
         {
             (0,0)      0.5     ; body_joint1
             (1,0)      0.5     ; body_joint2
-            (2,0)      1.07    ; left_joint1
-            (3,0)      1.07    ; left_joint2
-            (4,0)      1.07    ; left_joint3
-            (5,0)      1.07    ; left_joint4
-            (6,0)      1.07    ; left_joint5
-            (7,0)      1.07    ; left_joint6
-            (8,0)      1.07    ; left_joint7
-            (9,0)      1.07    ; right_joint1
-            (10,0)     1.07    ; right_joint2
-            (11,0)     1.07    ; right_joint3
-            (12,0)     1.07    ; right_joint4
-            (13,0)     1.07    ; right_joint5
-            (14,0)     1.07    ; right_joint6
-            (15,0)     1.07    ; right_joint7
+            (2,0)    1.57    ; left_joint1
+            (3,0)    1.57    ; left_joint2
+            (4,0)    1.57    ; left_joint3
+            (5,0)    1.57    ; left_joint4
+            (6,0)    1.57    ; left_joint5
+            (7,0)    1.57    ; left_joint6
+            (8,0)    1.57    ; left_joint7
+            (9,0)    1.57    ; right_joint1
+            (10,0)   1.57    ; right_joint2
+            (11,0)   1.57    ; right_joint3
+            (12,0)   1.57    ; right_joint4
+            (13,0)   1.57    ; right_joint5
+            (14,0)   1.57    ; right_joint6
+            (15,0)   1.57    ; right_joint7
             (16,0)     1.0     ; head_joint1
             (17,0)     1.0     ; head_joint2
         }
