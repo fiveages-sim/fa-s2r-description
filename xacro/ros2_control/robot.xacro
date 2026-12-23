@@ -25,7 +25,14 @@
 	<xacro:arg name="rokae_command_filter_max_velocity" default="6.0"/>
 	<xacro:arg name="rokae_command_filter_max_acceleration" default="30.0"/>
 	<xacro:arg name="rokae_command_filter_max_jerk" default="300.0"/>
-	<xacro:arg name="body_can_interface" default="can0"/>
+	<xacro:arg name="waist_can_interface" default="can0"/>
+	<xacro:arg name="head_can_interface" default=""/>
+	<xacro:arg name="waist_driver_type" default="juxie"/>
+	<xacro:arg name="head_driver_type" default="juxie"/>
+	<xacro:arg name="eyou_waist_cpu_affinity" default="-1"/>
+	<xacro:arg name="eyou_waist_can_irq_cpu_affinity" default="-1"/>
+	<xacro:arg name="eyou_head_cpu_affinity" default="-1"/>
+	<xacro:arg name="eyou_head_can_irq_cpu_affinity" default="-1"/>
 	<xacro:arg name="usb_left_port" default="/dev/ttyUSB0"/>
 	<xacro:arg name="usb_right_port" default="/dev/ttyUSB2"/>
 	<xacro:arg name="usb_baudrate" default="115200"/>
@@ -61,6 +68,7 @@
 	<xacro:include filename="$(find fiveages_s2r_description)/xacro/robot.xacro"/>
 	<xacro:include filename="$(find fiveages_w2_common_description)/xacro/ros2_control/body.xacro"/>
 	<xacro:include filename="$(find robot_common_launch)/xacro/ros2_control/simulation_hardware.xacro"/>
+	<xacro:include filename="$(find fiveages_w2_common_description)/xacro/ros2_control/body_hardware.xacro"/>
 	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/end_effector_interfaces.xacro"/>
 	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/arm_hardware.xacro"/>
 	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/external_ee_systems.xacro"/>
@@ -115,18 +123,107 @@
 			<xacro:unless value="${arm_driver == 'rokae' and right_drive_type == 'rokae_rs485'}"><xacro:ar5_interfaces name="right"/></xacro:unless>
 		</ros2_control>
 
-		<!-- juxie CAN: body_joint1~2 + head_joint1~2 (motor_ids order must match) -->
-		<ros2_control name="juxie_body" type="system">
-			<hardware>
-				<plugin>juxie_ros2_control/JxHardware</plugin>
-				<param name="can_interface">$(arg body_can_interface)</param>
-				<param name="motor_ids">1,2,3,4</param>
-				<param name="control_period_ms">2</param>
-				<param name="max_position_step_nct">25</param>
-				<param name="max_position_accel_nct">5</param>
-			</hardware>
-			<xacro:stand_interfaces lift_movable="false"/>
-		</ros2_control>
+		<xacro:property name="waist_can" value="${'$(arg waist_can_interface)'.strip()}"/>
+		<xacro:property name="head_can" value="${'$(arg head_can_interface)'.strip() if '$(arg head_can_interface)'.strip() != '' else waist_can}"/>
+		<xacro:property name="waist_drv" value="${'$(arg waist_driver_type)'.strip().lower() if '$(arg waist_driver_type)'.strip() != '' else 'juxie'}"/>
+		<xacro:property name="head_drv" value="${'$(arg head_driver_type)'.strip().lower() if '$(arg head_driver_type)'.strip() != '' else 'juxie'}"/>
+		<xacro:property name="is_single_can" value="${waist_can == head_can}"/>
+		<xacro:property name="eyou_waist_cpu" value="${'$(arg eyou_waist_cpu_affinity)'.strip()}"/>
+		<xacro:property name="eyou_waist_irq_cpu" value="${'$(arg eyou_waist_can_irq_cpu_affinity)'.strip()}"/>
+		<xacro:property name="eyou_head_cpu" value="${'$(arg eyou_head_cpu_affinity)'.strip()}"/>
+		<xacro:property name="eyou_head_irq_cpu" value="${'$(arg eyou_head_can_irq_cpu_affinity)'.strip()}"/>
+
+		<xacro:if value="${waist_can == '' or head_can == ''}">
+			${xacro.fatal('waist_can_interface / head_can_interface must not be empty')}
+		</xacro:if>
+		<xacro:if value="${waist_drv not in ('juxie', 'eyou') or head_drv not in ('juxie', 'eyou')}">
+			${xacro.fatal('waist_driver_type / head_driver_type must be juxie or eyou')}
+		</xacro:if>
+		<xacro:if value="${is_single_can and waist_drv != head_drv}">
+			${xacro.fatal('Single CAN bus cannot mix juxie and eyou; configure distinct waist_can_interface and head_can_interface')}
+		</xacro:if>
+		<xacro:if value="${left_drive_type == 'usb_can' and '$(arg left_ee_can_interface)'.strip() in (waist_can, head_can)}">
+			${xacro.fatal('left_ee_can_interface conflicts with waist/head CAN interface when left_ee_drive_type is usb_can')}
+		</xacro:if>
+		<xacro:if value="${right_drive_type == 'usb_can' and '$(arg right_ee_can_interface)'.strip() in (waist_can, head_can)}">
+			${xacro.fatal('right_ee_can_interface conflicts with waist/head CAN interface when right_ee_drive_type is usb_can')}
+		</xacro:if>
+
+		<xacro:if value="${is_single_can}">
+			<!-- single CAN: body_joint1~2 + head_joint1~2 (motor_ids order must match) -->
+			<ros2_control name="${waist_drv}_body" type="system">
+				<hardware>
+					<xacro:if value="${waist_drv == 'juxie'}">
+						<xacro:juxie_hardware_block
+							can_interface="${waist_can}"
+							motor_ids="1,2,3,4"/>
+					</xacro:if>
+					<xacro:if value="${waist_drv == 'eyou'}">
+						<xacro:eyou_hardware_block
+							can_interface="${waist_can}"
+							motor_ids="1,2,3,4"
+							position_loop_bandwidth="-1,10,-1,-1"
+							reduction_ratios="121,121,101,101"
+							encoder_single_turns="131072,131072,524288,131072"
+							startup_recovery_margin="0,12000,0,0"
+							cpu_affinity="${eyou_waist_cpu}"
+							irq_cpu_affinity="${eyou_waist_irq_cpu}"
+							ros_prefix=""/>
+					</xacro:if>
+				</hardware>
+				<xacro:stand_interfaces lift_movable="false"/>
+			</ros2_control>
+		</xacro:if>
+
+		<xacro:unless value="${is_single_can}">
+			<!-- dual CAN waist: body_joint1~2 (motor_ids order must match) -->
+			<ros2_control name="${waist_drv}_waist" type="system">
+				<hardware>
+					<xacro:if value="${waist_drv == 'juxie'}">
+						<xacro:juxie_hardware_block
+							can_interface="${waist_can}"
+							motor_ids="1,2"/>
+					</xacro:if>
+					<xacro:if value="${waist_drv == 'eyou'}">
+						<xacro:eyou_hardware_block
+							can_interface="${waist_can}"
+							motor_ids="1,2"
+							position_loop_bandwidth="-1,10"
+							reduction_ratios="121,121"
+							encoder_single_turns="131072,131072"
+							startup_recovery_margin="0,12000"
+							cpu_affinity="${eyou_waist_cpu}"
+							irq_cpu_affinity="${eyou_waist_irq_cpu}"
+							ros_prefix="/eyou/waist"/>
+					</xacro:if>
+				</hardware>
+				<xacro:stand_waist_interfaces/>
+			</ros2_control>
+
+			<!-- dual CAN head: head_joint1~2 (motor_ids order must match) -->
+			<ros2_control name="${head_drv}_head" type="system">
+				<hardware>
+					<xacro:if value="${head_drv == 'juxie'}">
+						<xacro:juxie_hardware_block
+							can_interface="${head_can}"
+							motor_ids="3,4"/>
+					</xacro:if>
+					<xacro:if value="${head_drv == 'eyou'}">
+						<xacro:eyou_hardware_block
+							can_interface="${head_can}"
+							motor_ids="3,4"
+							position_loop_bandwidth="-1,-1"
+							reduction_ratios="101,101"
+							encoder_single_turns="524288,131072"
+							startup_recovery_margin="0,0"
+							cpu_affinity="${eyou_head_cpu}"
+							irq_cpu_affinity="${eyou_head_irq_cpu}"
+							ros_prefix="/eyou/head"/>
+					</xacro:if>
+				</hardware>
+				<xacro:head_interfaces/>
+			</ros2_control>
+		</xacro:unless>
 
 		<!-- lift_joint has no CAN motor on S2; mock only when URDF exposes lift -->
 		<xacro:if value="${lift_movable}">
